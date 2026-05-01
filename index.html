@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Glow Up Journey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Glow Up Journey</h1>
+        <p>Choose your workout and start your transformation</p>
+    </header>
+
+    <div class="container">
+        <h2>Select Your Workout Type:</h2>
+        <div class="button-group">
+            <button onclick="showWorkout('15min')">15 Min Quick Workout</button>
+            <button onclick="showWorkout('fullbody')">Full Body Workout</button>
+            <button onclick="showWorkout('targeted')">Targeted Areas</button>
+        </div>
+
+        <div id="display-area" class="workout-box">
+            <p>Click a button to see the plan!</p>
+        </div>
+    </div>
+
+    <script>
+        function showWorkout(type) {
+            let content = "";
+            if (type === '15min') {
+                content = "<h3>15 Min Quick Workout</h3><ul><li>5 Min Cardio</li><li>5 Min Stretching</li><li>5 Min Abs</li></ul>";
+            } else if (type === 'fullbody') {
+                content = "<h3>Full Body Glow Up</h3><ul><li>Squats - 3 sets</li><li>Pushups - 3 sets</li><li>Plank - 1 min</li><li>Lunges - 3 sets</li></ul>";
+            } else if (type === 'targeted') {
+                content = "<h3>Targeted Areas</h3><p>Focusing on specific muscle groups for better results.</p>";
+            }
+            document.getElementById('display-area').innerHTML = content;
+        }
+    </script>
+</body>
+
+</html>
