@@ -1,51 +1,106 @@
-body {
-    background-color: #f4f4f4;
-    /* Light Gray */
-    color: #333;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    text-align: center;
+/* الألوان الأساسية للموقع */
+:root {
+    --main-pink: #ff85a2;
+    /* وردي حيوي للأزرار */
+    --light-pink: #ffe4e9;
+    /* وردي فاتح جداً للخلفيات */
+    --soft-white: #ffffff;
+    /* أبيض ناصع */
+    --text-dark: #2d2d2d;
+    /* رمادي غامق جداً للنصوص */
+    --gray-muted: #888888;
+    /* رمادي هادئ للنصوص الفرعية */
+    --shadow: rgba(255, 133, 162, 0.2);
+    /* ظل وردي خفيف */
 }
 
-header {
-    background-color: #ffb6c1;
-    /* Baby Pink */
-    padding: 40px;
-    color: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+body {
+    background-color: var(--light-pink);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
 
 .container {
-    padding: 30px;
+    background: var(--soft-white);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px var(--shadow);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-.button-group button {
-    background-color: #ffb6c1;
+h1,
+h2 {
+    color: var(--main-pink);
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* تنسيق الأزرار */
+button {
+    background-color: var(--main-pink);
     color: white;
     border: none;
-    padding: 15px 25px;
-    margin: 10px;
-    border-radius: 25px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
+    transition: all 0.3s ease;
+    margin: 10px;
+    box-shadow: 0 4px 15px var(--shadow);
 }
 
-.button-group button:hover {
-    background-color: #808080;
-    /* Gray on hover */
+button:hover {
+    background-color: #ff5c84;
+    /* وردي أغمق قليلاً عند التمرير */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--shadow);
 }
 
-.workout-box {
-    margin-top: 30px;
-    padding: 20px;
-    background-color: white;
-    border: 2px solid #ffb6c1;
-    border-radius: 15px;
-    display: inline-block;
-    min-width: 300px;
+button:active {
+    transform: translateY(0);
 }
 
-h2 {
-    color: #808080;
+/* تنسيق مجموعة الأزرار */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* تنسيق المؤقت */
+#timer-display {
+    font-family: 'Courier New', Courier, monospace;
+    /* خط رقمي */
+    font-size: 60px;
+    color: var(--main-pink);
+    margin: 30px 0;
+    text-shadow: 2px 2px 0px var(--light-pink);
+}
+
+#timer-status {
+    font-size: 18px;
+    color: var(--gray-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* زر "Next" ليكون في جهة اليمين كما طلبتِ */
+.next-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+/* إخفاء العناصر */
+.hidden {
+    display: none;
 }
