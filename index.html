@@ -3,42 +3,140 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Glow Up Journey</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Up Project</title>
+    <!-- ربط بملف الستايل مالتج الأصلي -->
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* إضافات بسيطة للتنسيق الجديد */
+        .hidden {
+            display: none;
+        }
+
+        #timer-display {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .next-container {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+            margin-top: 20px;
+        }
+    </style>
 </head>
 
 <body>
-    <header>
-        <h1>Glow Up Journey</h1>
-        <p>Choose your workout and start your transformation</p>
-    </header>
 
     <div class="container">
-        <h2>Select Your Workout Type:</h2>
-        <div class="button-group">
-            <button onclick="showWorkout('15min')">15 Min Quick Workout</button>
-            <button onclick="showWorkout('fullbody')">Full Body Workout</button>
-            <button onclick="showWorkout('targeted')">Targeted Areas</button>
+
+        <!-- المرحلة 1: الترحيب -->
+        <div id="step-welcome">
+            <h1>Welcome beautiful, let’s start a new beginning!</h1>
+            <div class="next-container">
+                <button class="btn" onclick="nextStep('step-goal')">Next</button>
+            </div>
         </div>
 
-        <div id="display-area" class="workout-box">
-            <p>Click a button to see the plan!</p>
+        <!-- المرحلة 2: اختيار نوع التمرين -->
+        <div id="step-goal" class="hidden">
+            <h2>What is your goal for today?</h2>
+            <div class="button-group">
+                <button onclick="chooseGoal('toning')">Body Toning</button>
+                <button onclick="chooseGoal('building')">Muscle Building</button>
+            </div>
         </div>
+
+        <!-- المرحلة 3: اختيار المنطقة (للشد) -->
+        <div id="step-toning" class="hidden">
+            <h2>Choose targeting area:</h2>
+            <div class="button-group">
+                <button onclick="startWorkout('Abs Toning')">Abs</button>
+                <button onclick="startWorkout('Legs & Glutes Toning')">Legs & Glutes</button>
+                <button onclick="startWorkout('Arms Toning')">Arms</button>
+            </div>
+        </div>
+
+        <!-- المرحلة 3 مكرر: اختيار المنطقة (للبناء) -->
+        <div id="step-building" class="hidden">
+            <h2>Choose targeting area:</h2>
+            <div class="button-group">
+                <button onclick="startWorkout('Arms Building')">Arms</button>
+                <button onclick="startWorkout('Legs Building')">Legs</button>
+            </div>
+        </div>
+
+        <!-- المرحلة 4: المؤقت -->
+        <div id="step-timer" class="hidden">
+            <h2 id="current-workout-title">Workout</h2>
+            <p id="timer-status">Get Ready!</p>
+            <div id="timer-display">10:00</div>
+            <button onclick="location.reload()">Reset Session</button>
+        </div>
+
     </div>
 
     <script>
-        function showWorkout(type) {
-            let content = "";
-            if (type === '15min') {
-                content = "<h3>15 Min Quick Workout</h3><ul><li>5 Min Cardio</li><li>5 Min Stretching</li><li>5 Min Abs</li></ul>";
-            } else if (type === 'fullbody') {
-                content = "<h3>Full Body Glow Up</h3><ul><li>Squats - 3 sets</li><li>Pushups - 3 sets</li><li>Plank - 1 min</li><li>Lunges - 3 sets</li></ul>";
-            } else if (type === 'targeted') {
-                content = "<h3>Targeted Areas</h3><p>Focusing on specific muscle groups for better results.</p>";
+        function nextStep(stepId) {
+            // إخفاء كل المراحل
+            document.getElementById('step-welcome').classList.add('hidden');
+            document.getElementById('step-goal').classList.add('hidden');
+            document.getElementById('step-toning').classList.add('hidden');
+            document.getElementById('step-building').classList.add('hidden');
+            document.getElementById('step-timer').classList.add('hidden');
+
+            // إظهار المرحلة المطلوبة
+            document.getElementById(stepId).classList.remove('hidden');
+        }
+
+        function chooseGoal(goal) {
+            if (goal === 'toning') {
+                nextStep('step-toning');
+            } else {
+                nextStep('step-building');
             }
-            document.getElementById('display-area').innerHTML = content;
+        }
+
+        function startWorkout(title) {
+            nextStep('step-timer');
+            document.getElementById('current-workout-title').innerText = title;
+            runTimer(600); // يبدأ بـ 10 دقائق (600 ثانية)
+        }
+
+        function runTimer(seconds) {
+            let timeLeft = seconds;
+            let display = document.getElementById('timer-display');
+            let status = document.getElementById('timer-status');
+            status.innerText = "Keep Going!";
+
+            let interval = setInterval(() => {
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                display.innerText = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    if (seconds === 600) { // لو خلصت الـ 10 دقائق
+                        status.innerText = "Rest Time (30s)";
+                        runTimer(30); // يبدأ الاستراحة
+                    } else {
+                        status.innerText = "Well Done! Session Finished.";
+                    }
+                }
+                timeLeft--;
+            }, 1000);
         }
     </script>
+
 </body>
 
 </html>
